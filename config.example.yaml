@@ -65,7 +65,7 @@ sources:
     enabled: true
     max_pages: 3
   topjobs:
-    enabled: true
+    enabled: false
     max_pages: 2
     search_terms:
       - backend intern

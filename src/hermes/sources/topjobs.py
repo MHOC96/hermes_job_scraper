@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import logging
 import re
@@ -40,10 +40,11 @@ class TopjobsSource:
                 url = f"{SEARCH_URL}?{urlencode(params)}"
                 logger.info("Fetching topjobs keyword=%r page=%s", keyword, page)
                 try:
-                    response = Fetcher.get(url, stealthy_headers=True)
+                    response = Fetcher.get(url, stealthy_headers=True, timeout=10, retries=1)
                 except Exception:
-                    logger.exception("Failed to fetch topjobs page")
-                    break
+                    logger.exception("Failed to fetch topjobs page; aborting source")
+                    # Likely unreachable from this host (e.g. blocked CI IP); don't retry every keyword.
+                    return jobs
 
                 if response.status != 200:
                     logger.warning("topjobs returned status %s", response.status)
